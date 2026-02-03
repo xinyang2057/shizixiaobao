@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>儿童识字小报生成器</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1>📚 儿童识字小报生成器</h1>
+            <p class="subtitle">为5-9岁儿童生成有趣的识字学习材料</p>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- API Key Section -->
+            <section class="section api-key-section">
+                <label for="apiKey">API Key <span class="required">*</span></label>
+                <div class="input-group">
+                    <input type="password" id="apiKey" class="input" placeholder="请输入 Nano Banana Pro API Key">
+                    <button type="button" id="toggleApiKey" class="icon-btn" title="显示/隐藏">👁️</button>
+                </div>
+                <p class="hint">获取 API Key: <a href="https://kie.ai/api-key" target="_blank">https://kie.ai/api-key</a></p>
+            </section>
+
+            <!-- Scene/Topic Section -->
+            <section class="section scene-section">
+                <label for="scene">主题/场景 <span class="required">*</span></label>
+                <div class="input-group with-suggestions">
+                    <input type="text" id="scene" class="input" placeholder="例如：超市、医院、公园..." autocomplete="off">
+                    <div id="sceneSuggestions" class="suggestions"></div>
+                </div>
+                <p class="hint">支持场景：超市、医院、公园、学校、图书馆、动物园、交通、厨房、浴室、卧室</p>
+            </section>
+
+            <!-- Title Section -->
+            <section class="section title-section">
+                <label for="title">小报标题 <span class="required">*</span></label>
+                <input type="text" id="title" class="input" placeholder="例如：《走进超市》">
+            </section>
+
+            <!-- Options Section -->
+            <section class="section options-section">
+                <div class="options-grid">
+                    <div class="option-group">
+                        <label for="aspectRatio">画幅比例</label>
+                        <select id="aspectRatio" class="select">
+                            <option value="3:4" selected>3:4 (竖版 A4)</option>
+                            <option value="1:1">1:1 (正方形)</option>
+                            <option value="2:3">2:3</option>
+                            <option value="4:3">4:3 (横版)</option>
+                            <option value="9:16">9:16 (手机竖屏)</option>
+                            <option value="16:9">16:9 (横屏)</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="resolution">分辨率</label>
+                        <select id="resolution" class="select">
+                            <option value="1K" selected>1K</option>
+                            <option value="2K">2K</option>
+                            <option value="4K">4K</option>
+                        </select>
+                    </div>
+                    <div class="option-group">
+                        <label for="outputFormat">输出格式</label>
+                        <select id="outputFormat" class="select">
+                            <option value="png" selected>PNG</option>
+                            <option value="jpg">JPG</option>
+                        </select>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Generate Button -->
+            <section class="section action-section">
+                <button id="generateBtn" class="btn btn-primary" disabled>
+                    <span class="btn-text">生成识字小报</span>
+                    <span class="btn-loader"></span>
+                </button>
+            </section>
+
+            <!-- Progress Section -->
+            <section id="progressSection" class="section progress-section hidden">
+                <div class="progress-container">
+                    <div class="progress-info">
+                        <span id="progressStatus">正在生成...</span>
+                        <span id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div id="progressBar" class="progress-fill"></div>
+                    </div>
+                    <p class="progress-hint" id="progressHint">正在调用 API 创建任务...</p>
+                </div>
+            </section>
+
+            <!-- Result Section -->
+            <section id="resultSection" class="section result-section hidden">
+                <h2 class="section-title">生成结果</h2>
+                <div class="result-container">
+                    <div class="image-wrapper">
+                        <img id="resultImage" src="" alt="识字小报" loading="lazy">
+                    </div>
+                    <div class="result-actions">
+                        <button id="downloadBtn" class="btn btn-success">
+                            <span class="btn-icon">⬇️</span>
+                            <span class="btn-text">下载图片</span>
+                        </button>
+                        <button id="regenerateBtn" class="btn btn-secondary">
+                            <span class="btn-icon">🔄</span>
+                            <span class="btn-text">重新生成</span>
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Error Section -->
+            <section id="errorSection" class="section error-section hidden">
+                <div class="error-container">
+                    <div class="error-icon">⚠️</div>
+                    <h3 class="error-title">生成失败</h3>
+                    <p id="errorMessage" class="error-message"></p>
+                    <button id="retryBtn" class="btn btn-warning">重试</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer class="footer">
+            <p>使用 Nano Banana Pro 模型 | 适合 5-9 岁儿童识字学习</p>
+        </footer>
+    </div>
+
+    <!-- Notifications Container -->
+    <div id="notifications" class="notifications"></div>
+
+    <!-- Scripts -->
+    <script src="data/vocabulary-database.js"></script>
+    <script src="js/vocabulary.js"></script>
+    <script src="js/prompt-generator.js"></script>
+    <script src="js/api-client.js"></script>
+    <script src="js/task-manager.js"></script>
+    <script src="js/ui-manager.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
